@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biker Zone</title>
+    <title>Alphabet Game</title>
 
     <!-- font awesome cdn -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Google font (poppins) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
     <!-- Tailwind and daisy UI cdn (v-4) -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,6 +32,7 @@
                     },
                     fontFamily: {
                         poppins: ["Poppins", "sans-serif"],
+                        anton: ["Anton", "sans-serif"],
                     }
                 }
             }
@@ -48,10 +51,98 @@
     </header>
 
     <!-- ***** Main Section ***** -->
-    <main></main>
+    <main
+        class="font-poppins min-h-screen bg-[#010313] bg-[url(images/background.png)] bg-no-repeat bg-center flex items-center justify-center">
+        <!-- home screen start-->
+        <section id="home-screen" class="text-white text-center">
+            <h1 class="text-[180px] font-anton tracking-[10px] ">Alpha Clash</h1>
+            <p>Unleash Your Keyboard Kun g Fu : Press "Enter" to Play</p>
+            <button onclick="play()" class="btn mt-8">Play Now</button>
+        </section>
+
+        <!-- playground screen start -->
+        <section id="play-ground" class="hidden">
+            <!-- screen -->
+            <div
+                class="artboard artboard-horizontal phone-6 mb-12 border-[20px] rounded-2xl border-[#010313CC] bg-[#FFFFFFB3]">
+                <div class="flex justify-center">
+                    <p class="text-center text-white bg-[#2f2941] px-6 pb-4 rounded-b-xl">Don't watch keyboard while
+                        playing...</p>
+                </div>
+                <div class="flex justify-center items-center h-full">
+                    <p id="current-alphabet" class="text-black text-9xl font-bold uppercase">a</p>
+                </div>
+            </div>
+
+            <!-- keyboard -->
+            <div>
+                <div class="my-1 flex w-full justify-center gap-1">
+                    <kbd id="w" class="kbd">w</kbd>
+                    <kbd id="q" class="kbd">q</kbd>
+                    <kbd id="e" class="kbd">e</kbd>
+                    <kbd id="r" class="kbd">r</kbd>
+                    <kbd id="t" class="kbd">t</kbd>
+                    <kbd id="y" class="kbd">y</kbd>
+                    <kbd id="u" class="kbd">u</kbd>
+                    <kbd id="i" class="kbd">i</kbd>
+                    <kbd id="o" class="kbd">o</kbd>
+                    <kbd id="p" class="kbd">p</kbd>
+                </div>
+                <div class="my-1 flex w-full justify-center gap-1">
+                    <kbd id="a" class="kbd">a</kbd>
+                    <kbd id="s" class="kbd">s</kbd>
+                    <kbd id="d" class="kbd">d</kbd>
+                    <kbd id="f" class="kbd">f</kbd>
+                    <kbd id="g" class="kbd">g</kbd>
+                    <kbd id="h" class="kbd">h</kbd>
+                    <kbd id="j" class="kbd">j</kbd>
+                    <kbd id="k" class="kbd">k</kbd>
+                    <kbd id="l" class="kbd">l</kbd>
+                </div>
+                <div class="my-1 flex w-full justify-center gap-1">
+                    <kbd id="x" class="kbd">x</kbd>
+                    <kbd id="c" class="kbd">c</kbd>
+                    <kbd id="v" class="kbd">v</kbd>
+                    <kbd id="z" class="kbd">z</kbd>
+                    <kbd id="b" class="kbd">b</kbd>
+                    <kbd id="n" class="kbd">n</kbd>
+                    <kbd id="m" class="kbd">m</kbd>
+                    <kbd id="/" class="kbd">/</kbd>
+                </div>
+            </div>
+
+            <!-- life and score-->
+            <div class="flex justify-between px-8">
+                <button class="btn bg-purple-700 text-white text-lg rounded-full border-0 px-8">
+                    Life
+                    <img src="images/heart.svg" alt="">
+                    <span>1</span>
+                </button>
+
+                <button class="btn bg-blue-600 text-white text-lg rounded-full border-0 px-8">
+                    Score
+                    <img src="images/doller.svg" alt="">
+                    <span>1</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- life and score start -->
+        <section id="score" class="hidden">
+            <div class="text-white flex flex-col items-center gap-5 bg-[#FFFFFF33] p-8 rounded-2xl">
+                <h2 class="text-7xl font-bold">Score : 14</h2>
+                <button class="btn px-8"> Play Again</button>
+                <p>Practice will make you a Pro</p>
+            </div>
+        </section>
+    </main>
 
     <!-- ***** Footer Section ***** -->
     <footer></footer>
+
+    <!-- script -->
+     <script src="js/utility.js"></script>
+     <script src="js/main.js"></script>
 </body>
 
 </html>
